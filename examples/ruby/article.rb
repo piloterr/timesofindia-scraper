@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/timesofindia/article")
-uri.query = URI.encode_www_form('query' => 'https://timesofindia.indiatimes.com')
+uri.query = URI.encode_www_form('query' => 'https://timesofindia.indiatimes.com/auto/cars/2026-maruti-brezza-launched-at-rs-7-40-lakh-engine-features-more/articleshow/132607901.cms')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

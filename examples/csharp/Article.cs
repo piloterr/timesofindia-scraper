@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://timesofindia.indiatimes.com");
+    "query=" + Uri.EscapeDataString("https://timesofindia.indiatimes.com/auto/cars/2026-maruti-brezza-launched-at-rs-7-40-lakh-engine-features-more/articleshow/132607901.cms");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/timesofindia/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

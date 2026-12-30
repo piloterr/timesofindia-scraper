@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://timesofindia.indiatimes.com")
+	params.Set("query", "https://timesofindia.indiatimes.com/auto/cars/2026-maruti-brezza-launched-at-rs-7-40-lakh-engine-features-more/articleshow/132607901.cms")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/timesofindia/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

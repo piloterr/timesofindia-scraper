@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://timesofindia.indiatimes.com',
+    'query' => 'https://timesofindia.indiatimes.com/auto/cars/2026-maruti-brezza-launched-at-rs-7-40-lakh-engine-features-more/articleshow/132607901.cms',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/timesofindia/article?' . $params);

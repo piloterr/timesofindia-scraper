@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://timesofindia.indiatimes.com",
+  "query": "https://timesofindia.indiatimes.com/auto/cars/2026-maruti-brezza-launched-at-rs-7-40-lakh-engine-features-more/articleshow/132607901.cms",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/timesofindia/article?${params}`, {

@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="The Times of India Scraper API by Piloterr – scrape The Times of India data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=timesofindia-scraper"><img src="images/banner.png" alt="The Times of India Scraper API by Piloterr – scrape The Times of India data as JSON" width="100%"></a>
 </p>
 
 # The Times of India Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=timesofindia-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr The Times of India Scraper API** lets you extract public data from The Times of India as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **The Times of India Article API** — Read one The Times of India story: headline, byline, timestamps, and paragraphs.
-- **The Times of India Search API** — List The Times of India stories from the front page, a section URL, or a keyword.
+- **The Times of India Article API** — Read one The Times of India story from its URL: headline, summary, byline, dates, picture and body text, ready to archive or analyse.
+- **The Times of India Search API** — Get The Times of India story cards from the front page or a keyword, with title, link and picture, to follow Indian and world news in your tools.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [The Times of India Article API](#the-times-of-india-article-api) | `/v2/timesofindia/article` | 100 | Read one The Times of India story |
-| [The Times of India Search API](#the-times-of-india-search-api) | `/v2/timesofindia/search` | 100 | List The Times of India stories from the front page, a section URL, or a keyword. |
+| [The Times of India Article API](#the-times-of-india-article-api) | `/v2/timesofindia/article` | 100 | Read one The Times of India story from its URL |
+| [The Times of India Search API](#the-times-of-india-search-api) | `/v2/timesofindia/search` | 100 | Get The Times of India story cards from the front page or a keyword, with title, link and picture, to follow Indian and world news in your tools. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=timesofindia-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## The Times of India Article API
 
-Read one The Times of India story: headline, byline, timestamps, and paragraphs.
+Read one The Times of India story from its URL: headline, summary, byline, dates, picture and body text, ready to archive or analyse.
 
 `GET | POST https://api.piloterr.com/v2/timesofindia/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one The Times of India story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | The Times of India article URL from search. |
+| `query` | string | ✅ | URL or path of a story on timesofindia.indiatimes.com. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/timesofindia/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://timesofindia.indiatimes.com",
+        "query": "https://timesofindia.indiatimes.com/auto/cars/2026-maruti-brezza-launched-at-rs-7-40-lakh-engine-features-more/articleshow/132607901.cms",
     },
     timeout=120,
 )
@@ -87,12 +87,13 @@ type TheTimesOfIndiaArticle = {
   authors?: string[];
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://timesofindia.indiatimes.com",
+  "query": "https://timesofindia.indiatimes.com/auto/cars/2026-maruti-brezza-launched-at-rs-7-40-lakh-engine-features-more/articleshow/132607901.cms",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/timesofindia/article?${params}`, {
@@ -113,7 +114,7 @@ POST https://api.piloterr.com/v2/timesofindia/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://timesofindia.indiatimes.com"}
+{"query": "https://timesofindia.indiatimes.com/auto/cars/2026-maruti-brezza-launched-at-rs-7-40-lakh-engine-features-more/articleshow/132607901.cms"}
 ```
 </details>
 
@@ -123,18 +124,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://timesofindia.indiatimes.com/life-style/parenting/moments/2026-the-year-of-d-babies-celebrity-parents-who-chose-baby-names-beginni…",
-  "title": "2026: The year of D babies! Celebrity parents who chose baby names beginning with D",
+  "url": "https://timesofindia.indiatimes.com/auto/cars/2026-maruti-brezza-launched-at-rs-7-40-lakh-engine-features-more/articleshow/132607901.cms",
+  "title": "2026 Maruti Brezza launched at Rs 7.40 lakh: Engine, features & more",
   "authors": [
     "example"
   ],
-  "image_url": "https://static.toiimg.com/thumb/resizemode-4,width-1280,height-720,msid-136483346/136483346.jpg",
+  "image_url": "https://static.toiimg.com/thumb/resizemode-4,width-1280,height-720,msid-132608047/132608047.jpg",
   "paragraphs": [
-    "Share your thoughts in the comments",
-    "Be respectful · TOI community guidelines"
+    "Maruti Suzuki India has launched the updated Brezza. The model, as part of this update, comes with slightly revised styling, new tech, ad…"
   ],
-  "description": "Baby names have a way of sneaking into a year's story. Some years lean on one sound, one mood, one letter. In 2026, that letter looks lik…",
-  "published_at": "2026-12-05T20:00:00+05:30"
+  "updated_at": "2026-07-24T19:48:00+05:30",
+  "description": "Maruti Suzuki India has launched the updated Brezza.",
+  "published_at": "2026-07-24T19:48:00+05:30"
 }
 ```
 
@@ -142,17 +143,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the article. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Byline names. |
+| `image_url` | string | Main picture of the article. |
+| `paragraphs` | string[] | Body text of the article. |
+| `updated_at` | string | Last update date and time. |
+| `description` | string | Short summary published with the article. |
+| `published_at` | string | Publication date and time. |
 
 ## The Times of India Search API
 
-List The Times of India stories from the front page, a section URL, or a keyword.
+Get The Times of India story cards from the front page or a keyword, with title, link and picture, to follow Indian and world news in your tools.
 
 `GET | POST https://api.piloterr.com/v2/timesofindia/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -160,8 +162,8 @@ List The Times of India stories from the front page, a section URL, or a keyword
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a The Times of India URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword or page URL on timesofindia.indiatimes.com. Empty for the front page. |
+| `page` | number | — | Page number, starting at 1, with up to 20 cards per page. |
 
 ### Python example
 
@@ -174,7 +176,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/timesofindia/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://timesofindia.indiatimes.com",
+        "query": "direct link",
     },
     timeout=120,
 )
@@ -191,6 +193,7 @@ type TheTimesOfIndiaSearch = {
   results?: {
     url?: string;
     title?: string;
+    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
@@ -202,7 +205,7 @@ type TheTimesOfIndiaSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://timesofindia.indiatimes.com",
+  "query": "direct link",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/timesofindia/search?${params}`, {
@@ -223,7 +226,7 @@ POST https://api.piloterr.com/v2/timesofindia/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://timesofindia.indiatimes.com"}
+{"query": "direct link"}
 ```
 </details>
 
@@ -235,16 +238,21 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://timesofindia.indiatimes.com/entertainment/top-rated-movies/hindi/best-movies/2026/2742919",
-      "title": "Best Bollywood Movies 2026"
+      "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/salman-khan-gets-emotional-while-greeting-fans-outside-galaxy-apar…",
+      "title": "Salman Khan gets emotional while greeting fans - WATCH",
+      "image_url": "https://static.toiimg.com/thumb/msid-137091542,imgsize-191567,width-255,resizemode-4/137091542.jpg"
+    },
+    {
+      "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/king-box-office-collection-day-3-live-the-shah-rukh-khan-deepika-p…",
+      "title": "'King' box office collection day 3 (LIVE)"
     }
   ],
   "pagination": {
     "next": null,
-    "page": 1,
-    "per_page": 8,
-    "total_pages": 1,
-    "total_results": 8
+    "page": 2,
+    "per_page": 20,
+    "total_pages": 2,
+    "total_results": 40
   }
 }
 ```
@@ -253,10 +261,11 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Story cards, each with title, url and, when the page shows one, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `pagination` | object |  |
+| `results[].image_url` | string |  |
+| `pagination` | object | Page number, cards on this page, total cards, total pages and next page link. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -290,7 +299,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — The Times of India plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — The Times of India plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=timesofindia-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -306,11 +315,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/timesofindia/article` **100**, `/v2/timesofindia/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/timesofindia/article` **100**, `/v2/timesofindia/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=timesofindia-scraper) for plans.
 
 ### What data does the The Times of India API return?
 
-Each endpoint returns structured JSON: **The Times of India Article** — `url`, `title`, `authors`, `image_url`, `paragraphs`, `description`; **The Times of India Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
+Each endpoint returns structured JSON: **The Times of India Article** — `url`, `title`, `authors`, `image_url`, `paragraphs`, `updated_at`; **The Times of India Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
 
 ### How do I paginate The Times of India results?
 
@@ -349,20 +358,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=timesofindia-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=timesofindia-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=timesofindia-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=timesofindia-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>The Times of India is a trademark of its respective owner. This repository is not affiliated with or endorsed by The Times of India. Examples are released under the MIT license.</sub>
